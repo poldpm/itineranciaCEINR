@@ -41,6 +41,7 @@ const ETIQUETES = {
   escaladors: 'Escaladors',
   bicicletes: 'Bicicletes',
   persones: 'Persones',
+  persones_interaccio: 'Persones amb interacció',
   observacions: 'Observacions'
 };
 
@@ -49,7 +50,7 @@ const ORDRE_CAMPS = [
   'veh_aparcament', 'veh_fora_aparcament', 'veh_impedeixen_pas',
   'veh_sense_autoritzacio', 'tendes', 'autocaravana_pernocta',
   'camping_excessiu', 'deixalles', 'veh_fora_pista', 'escaladors',
-  'bicicletes', 'persones', 'observacions'
+  'bicicletes', 'persones', 'persones_interaccio', 'observacions'
 ];
 
 // Camps numèrics que se SUMEN als resums
@@ -57,7 +58,7 @@ const CAMPS_SUMA = [
   'veh_aparcament', 'veh_fora_aparcament', 'veh_impedeixen_pas',
   'veh_sense_autoritzacio', 'tendes', 'autocaravana_pernocta',
   'camping_excessiu', 'veh_fora_pista', 'escaladors',
-  'bicicletes', 'persones'
+  'bicicletes', 'persones', 'persones_interaccio'
 ];
 // Camp que es fa la MITJANA
 const CAMP_MITJANA = 'deixalles';

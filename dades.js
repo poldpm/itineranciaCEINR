@@ -28,6 +28,7 @@ const CAMPS_NORD = [
   { id: "tendes", etiqueta: "Tendes", tipus: "number", compacte: true, obligatori: false },
   { id: "bicicletes", etiqueta: "Bicicletes", tipus: "number", compacte: true, obligatori: false },
   { id: "persones", etiqueta: "Persones", tipus: "number", compacte: true, obligatori: false },
+  { id: "persones_interaccio", etiqueta: "Persones amb interacció", tipus: "number", compacte: true, obligatori: false },
   { id: "deixalles", etiqueta: "Nivell de deixalles", tipus: "escala", opcions: ["1", "2", "3", "4", "5"], etiquetaMin: "Poques", etiquetaMax: "Moltes", obligatori: false },
   { id: "observacions", etiqueta: "Observacions", tipus: "textarea", obligatori: false }
 ];
@@ -43,6 +44,7 @@ const CAMPS_SUD_CAVALLERA = [
   { id: "escaladors", etiqueta: "Escaladors", tipus: "number", compacte: true, obligatori: false },
   { id: "bicicletes", etiqueta: "Bicicletes", tipus: "number", compacte: true, obligatori: false },
   { id: "persones", etiqueta: "Persones", tipus: "number", compacte: true, obligatori: false },
+  { id: "persones_interaccio", etiqueta: "Persones amb interacció", tipus: "number", compacte: true, obligatori: false },
   { id: "deixalles", etiqueta: "Nivell de deixalles", tipus: "escala", opcions: ["1", "2", "3", "4", "5"], etiquetaMin: "Poques", etiquetaMax: "Moltes", obligatori: false },
   { id: "observacions", etiqueta: "Observacions", tipus: "textarea", obligatori: false }
 ];
