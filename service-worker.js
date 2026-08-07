@@ -12,7 +12,7 @@
 // l'actualització). Els mapes es baixen un sol cop i es conserven.
 // ============================================================
 
-const CACHE_SHELL = 'itinerancia-v26';
+const CACHE_SHELL = 'itinerancia-v27';
 const CACHE_MAPES = 'itinerancia-mapes-v1';
 
 const SHELL = [
