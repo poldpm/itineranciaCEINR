@@ -28,9 +28,38 @@ const COLUMNES_FIXES = ['ID', 'Data i hora', 'Àrea', 'Tipus', 'Núm', 'Punt'];
 const NOMS_MES = ['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
 
 // Mapa id intern del camp -> capçalera llegible al full.
+//
+// ⚠️ ABANS D'ENGANXAR AQUEST FITXER AL FULL, LLEGEIX AIXÒ
+// -----------------------------------------------------------------
+// El servidor busca cada columna pel TEXT de l'etiqueta (doPost fa
+// headers.indexOf(etiqueta)). Si no el troba, CREA una columna nova al
+// final del full. Això vol dir que hi ha dos casos ben diferents:
+//
+//  1) CAMP NOU que encara no té columna al full (ara mateix:
+//     "persones_interaccio" → 'Persones amb interacció'). Aquí crear la
+//     columna ÉS el que volem: no cal fer res a mà, el servidor la crea
+//     sol la primera vegada que arriba un registre amb aquell camp.
+//
+//  2) CAMP QUE JA TÉ COLUMNA i se li canvia el nom (cas de
+//     "veh_fora_aparcament": al full de l'estiu la capçalera encara diu
+//     'Vehicles fora aparcament' i aquí ja diu 'Vehicles aparcats al
+//     voral de la pista'). Aquí NO es pot enganxar el codi i prou:
+//     el servidor no trobaria la capçalera vella, crearia una columna
+//     nova al costat, les dades de l'estiu quedarien ÒRFENES a la
+//     columna vella i els resums (CAMPS_SUMA, que també fan
+//     headers.indexOf) només comptarien la columna nova → dades
+//     partides en dos.
+//     ORDRE CORRECTE: primer reanomenar A MÀ la capçalera d'aquella
+//     columna al full "Registres" (deixant-hi les dades), i NOMÉS
+//     DESPRÉS posar en marxa aquest codi amb el nom nou.
+//
+// Regla, en una línia: canviar un nom aquí = reanomenar abans la
+// capçalera al full; afegir un camp nou = no cal tocar res.
 const ETIQUETES = {
   veh_aparcament: 'Vehicles en aparcament',
-  veh_fora_aparcament: 'Vehicles fora aparcament',
+  // ⚠️ Reanomenat: al full la capçalera pot dir encara
+  // 'Vehicles fora aparcament'. Veure l'avís de més amunt (cas 2).
+  veh_fora_aparcament: 'Vehicles aparcats al voral de la pista',
   veh_impedeixen_pas: 'Vehicles que impedeixen el pas',
   veh_sense_autoritzacio: 'Vehicles sense autorització',
   tendes: 'Tendes',
